@@ -65,6 +65,34 @@ public class Game {
                 board[2][0] == currentPlayer]) {
                 return true;
             }
+    }
 
+    public boolean isDraw() {
+        return moves == 9 && winner == null;
+    }
+
+    public boolean isGameOver() {
+        return winner != null || moves == 9;
+    }
+
+    public boolean makeMove(int row, int col) {
+        if (row < 0 || row >= 3 || col < 0 || col >= 3) {
+            return false;
+        }
+
+        if (board[row][col] != null || isGameOver()) {
+            return false;
+        }
+
+        board[row][col] = currentPlayer;
+        moves++;
+
+        if (checkWinner()) {
+            winner = currentPlayer;
+        } else if (moves < 9) {
+            switchPlayer();
+        }
+
+        return true;
     }
 }
