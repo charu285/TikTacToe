@@ -62,9 +62,11 @@ public class Game {
             // check second diagonal
             if (board[0][2] == currentPlayer &&
                 board[1][1] == currentPlayer &&
-                board[2][0] == currentPlayer]) {
+                board[2][0] == currentPlayer) {
                 return true;
             }
+
+            return false;
     }
 
     public boolean isDraw() {
@@ -95,4 +97,12 @@ public class Game {
 
         return true;
     }
+
+    public void resetGame() {
+        board = new Player[3][3];
+        currentPlayer = Player.X;
+        winner = null;
+        moves = 0;
+    }
 }
+
