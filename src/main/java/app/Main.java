@@ -22,6 +22,12 @@ public class Main extends Application {
             Player player = game.getCell(row, col);
             buttons[row][col].setText(player.toString());
 
+            if (player == Player.X) {
+                buttons[row][col].getStyleClass().add("player-x");
+            } else {
+                buttons[row][col].getStyleClass().add("player-o");
+            }
+
             if (game.getWinner() != null) {
                 status.setText("Player " + game.getWinner() + " wins!");
             } else if (game.isDraw()) {
@@ -38,6 +44,8 @@ public class Main extends Application {
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 3; col++) {
                 buttons[row][col].setText("");
+
+                buttons[row][col].getStyleClass().removeAll("player-x", "player-o");
             }
         }
 
@@ -49,15 +57,15 @@ public class Main extends Application {
         GridPane grid = new GridPane();
 
         grid.setAlignment(Pos.CENTER);
-        grid.setHgap(5);
-        grid.setVgap(5);
+        grid.setHgap(10);
+        grid.setVgap(10);
 
         for(int row = 0; row < 3; row++) {
             for (int col = 0; col < 3; col++) {
                 Button button = new Button();
 
                 button.setPrefSize(100, 100);
-                button.setStyle("-fx-font-size: 35px");
+                button.getStyleClass().add("game-button");
                 buttons[row][col] = button;
 
                 final int r = row;
@@ -70,13 +78,19 @@ public class Main extends Application {
         }
 
         Button restartButton = new Button("Restart Game");
+        restartButton.getStyleClass().add("restart-button");
         restartButton.setOnAction(e -> restartGame());
+
+        Label title = new Label("TikTacToe");
+        title.getStyleClass().add("Title");;
+        status.getStyleClass().add("status");
 
         VBox root = new VBox(20);
         root.setAlignment(Pos.CENTER);
         root.getChildren().addAll(status, grid, restartButton);
 
         Scene scene = new Scene(root, 450, 500);
+        scene.getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
 
         stage.setTitle("TikTakX");
         stage.setScene(scene);

@@ -1,0 +1,72 @@
+.root {
+    -fx-background-color: #141822;
+    -fx-font-family: "Segoe UI";
+}
+
+.game-button {
+    -fx-background-color: #252C3B;
+    -fx-background-radius: 15px;
+    -fx-border-radius: 15px;
+    -fx-border-color: #353E52;
+    -fx-border-width: 1px;
+
+    -fx-text-fill: white;
+    -fx-font-size: 40px;
+    -fx-font-weight: bold;
+
+    -fx-cursor: hand;
+}
+
+.game-button: hover {
+    -fx-background-color: #343E54;
+    -fx-border-color: #91A7FF;
+}
+
+.game-button: pressed {
+    -fx-background-color: #45516B;
+}
+
+.game-button: focused {
+    -fx-border-color: #91A7FF;
+}
+
+.player-x {
+    -fx-text-fill: #91A7FF;
+}
+
+.player-o {
+    -fx-text-fill: #5EEAD4;
+}
+
+.restart-button {
+    -fx-background-color: #91A7FF;
+    -fx-text-fill: #141822;
+
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+
+    -fx-background-radius: 25px;
+    -fx-padding: 12px 25px;
+
+    -fx-cursor: hand;
+}
+
+.restart-button: hover {
+    -fx-background-color: #B2C1FF;
+}
+
+.restart-button: pressed {
+    -fx-background-color: #7191E8;
+}
+
+.title {
+    -fx-text-fill: #CBD5E1;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.status {
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
